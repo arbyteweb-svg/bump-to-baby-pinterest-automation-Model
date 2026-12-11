@@ -3,7 +3,7 @@ import fs from "node:fs";
 const cfg = JSON.parse(fs.readFileSync("config.json", "utf8"));
 const key = process.env.GEMINI_API_KEY;
 if (!key) { console.error("Missing GEMINI_API_KEY secret"); process.exit(1); }
-const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
 const next = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() + 1, 1));
 const ym = process.env.PLAN_MONTH || next.toISOString().slice(0, 7);

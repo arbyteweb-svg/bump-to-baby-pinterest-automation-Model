@@ -1,0 +1,25 @@
+name: Generate pin images
+on:
+  schedule:
+    - cron: "0 3 26 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pin-images
+  cancel-in-progress: false
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: |
+          git config user.name "pin-bot"
+          git config user.email "pin-bot@users.noreply.github.com"
+      - run: node scripts/images.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

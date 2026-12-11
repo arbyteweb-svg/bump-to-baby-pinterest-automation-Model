@@ -5,11 +5,17 @@ const key = process.env.GEMINI_API_KEY;
 if (!key) { console.error("Missing GEMINI_API_KEY secret"); process.exit(1); }
 const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
-const next = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() + 1, 1));
-const ym = process.env.PLAN_MONTH || next.toISOString().slice(0, 7);
+const now = new Date();
+const cur = now.toISOString().slice(0, 7);
+const next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toISOString().slice(0, 7);
+// Plan the rest of this month if it has no plan yet (before the 25th), otherwise plan next month
+const ym = process.env.PLAN_MONTH || (!fs.existsSync(`plans/${cur}.json`) && now.getUTCDate() < 25 ? cur : next);
 const [Y, M] = ym.split("-").map(Number);
 const daysInMonth = new Date(Date.UTC(Y, M, 0)).getUTCDate();
-const perDay = cfg.newPerDay, total = perDay * daysInMonth;
+const startDay = ym === cur ? now.getUTCDate() + 1 : 1; // current month starts tomorrow
+const days = daysInMonth - startDay + 1;
+if (days < 1) { console.error("No days left in this month to plan"); process.exit(1); }
+const perDay = cfg.newPerDay, total = perDay * days;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const RULES = {
@@ -58,13 +64,17 @@ Mix templates. Be accurate, reassuring, and never give medical dosing. Do not re
 const ok = p => p && cfg.boards.includes(p.board) && RULES[p.template] && p.title && p.pinTitle && p.description && p.imagePrompt &&
   Array.isArray(p.items) && p.items.length >= COUNT[p.template][0] && p.items.length <= COUNT[p.template][1];
 
-const pins = [], seen = new Set();
+const old = fs.existsSync("plans")
+  ? fs.readdirSync("plans").filter(f => /^\d{4}-\d{2}\.json$/.test(f) && f !== `${ym}.json`)
+      .flatMap(f => JSON.parse(fs.readFileSync("plans/" + f, "utf8")).pins.map(p => p.title))
+  : [];
+const pins = [], seen = new Set(old.map(t => t.toLowerCase()));
 let guard = 0;
 while (pins.length < total && guard++ < 200) {
   const n = Math.min(cfg.batchSize, total - pins.length);
   const topic = cfg.topics[guard % cfg.topics.length];
   try {
-    const batch = await ask(prompt(n, pins.map(p => p.title), topic));
+    const batch = await ask(prompt(n, [...old, ...pins.map(p => p.title)], topic));
     for (const p of batch) {
       const k = p.title?.toLowerCase();
       if (ok(p) && !seen.has(k) && pins.length < total) { seen.add(k); pins.push(p); }
@@ -77,7 +87,7 @@ if (!pins.length) { console.error("No pins generated"); process.exit(1); }
 
 const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 pins.forEach((p, i) => {
-  const day = 1 + Math.floor(i / perDay), slot = i % perDay;
+  const day = startDay + Math.floor(i / perDay), slot = i % perDay;
   p.id = `${ym}-${String(i + 1).padStart(4, "0")}`;
   p.date = `${ym}-${String(day).padStart(2, "0")}`;
   p.time = hhmm(360 + Math.floor(slot * (960 / perDay)));
@@ -91,7 +101,7 @@ const prevD = new Date(Date.UTC(Y, M - 2, 1)).toISOString().slice(0, 7);
 if (fs.existsSync(`plans/${prevD}.json`)) pool = [...JSON.parse(fs.readFileSync(`plans/${prevD}.json`, "utf8")).pins, ...pool];
 const repins = [];
 let c = 0;
-for (let d = 1; d <= daysInMonth; d++) {
+for (let d = startDay; d <= daysInMonth; d++) {
   const cutoff = new Date(Date.UTC(Y, M - 1, d - 3)).toISOString().slice(0, 10);
   const cand = pool.filter(p => p.date <= cutoff);
   if (!cand.length) continue;

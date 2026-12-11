@@ -1,0 +1,141 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{--bg:#fbf6f1;--ink:#3b4f40;--mut:#6f7f72;--card:#fff;--line:#eadcd5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d211e;--ink:#eef0e8;--mut:#a3b0a5;--card:#272d28;--line:#384238}}
+:root[data-theme="dark"]{--bg:#1d211e;--ink:#eef0e8;--mut:#a3b0a5;--card:#272d28;--line:#384238}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.5}
+main{max-width:920px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:24px}
+@media(min-width:760px){main{grid-template-columns:360px 1fr;align-items:start}}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 16px;font-size:15px}
+label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
+select,input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:150px;resize:vertical}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}
+.note{margin-top:18px;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;font-size:13.5px;color:var(--mut)}
+.wrap{display:flex;justify-content:center}
+.pin{container-type:inline-size;width:100%;max-width:360px;aspect-ratio:2/3;position:relative;overflow:hidden;border-radius:3cqw;box-shadow:0 2px 14px rgba(60,40,30,.18);color:#3f5244;font-family:Nunito,sans-serif}
+.pin *{box-sizing:border-box}
+.pin svg{display:block}
+.ic{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.foot{position:absolute;left:0;right:0;bottom:3cqw;text-align:center;font-size:2.8cqw;color:#8a7f78;font-weight:600}
+.lf{position:absolute;width:20cqw;height:20cqw;color:#86a688;opacity:.35}
+.lf.a{left:-3cqw;bottom:-3cqw;transform:rotate(20deg)}.lf.b{right:-3cqw;top:-3cqw;transform:rotate(200deg)}
+.spr{display:flex;justify-content:center;align-items:center;gap:2cqw;color:#86a688;margin:0 auto}
+.spr i{display:block;height:.4cqw;width:16cqw;background:currentColor;opacity:.6}
+h2{margin:0;text-align:center;line-height:1.08}
+.sage{color:#86a688}.rose{color:#e49f94}
+.bd{border-radius:50%;display:grid;place-items:center;font-weight:800}
+/* icons checklist */
+.t-icons{background:#f4d4cd;padding:8cqw 7cqw}
+.t-icons h2{font-size:7.8cqw;font-weight:800;color:#4b6350;margin-bottom:3cqw}
+.t-icons .box{margin-top:4cqw;background:#fbf1e6;border:.5cqw solid #e5c3b9;border-radius:4cqw;padding:4.5cqw;display:grid;gap:3.4cqw;position:relative;z-index:1}
+.t-icons .row{display:flex;align-items:center;gap:3cqw;font-size:5.2cqw;font-weight:600}
+.cb{flex:none;width:5.4cqw;height:5.4cqw;border:.5cqw solid #86a688;border-radius:1.2cqw;background:#fff}
+.t-icons .row svg{width:7.4cqw;height:7.4cqw;color:#86a688;flex:none}
+/* tiles */
+.t-tiles{background:#f7ecdf;padding:6.5cqw 4.5cqw}
+.t-tiles h2{background:#e8b3a8;color:#4b6350;border:.5cqw solid #d99a8f;border-radius:3cqw;padding:3cqw 3cqw;font-size:6.2cqw;font-weight:800;margin-bottom:4cqw}
+.t-tiles .g{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw}
+.tile{background:#fffaf4;border:.4cqw solid #b9cdb7;border-radius:2.6cqw;padding:2.2cqw 1.6cqw 2.4cqw;text-align:center;position:relative;min-height:25cqw}
+.tile .bd{position:absolute;left:1.6cqw;top:1.6cqw;width:5.4cqw;height:5.4cqw;background:#86a688;color:#fff;font-size:3cqw}
+.tile svg{width:10cqw;height:10cqw;margin:2.4cqw auto 1.4cqw;color:#e49f94}
+.tile span{font-size:3cqw;line-height:1.15;display:block;font-weight:600}
+/* banner product grid */
+.t-banner{background:#f4d4cd;padding:4cqw 4cqw 12cqw}
+.t-banner h2{background:#e49f94;color:#fff7ef;border-radius:2.6cqw;padding:3.4cqw 2cqw;font-size:8cqw;font-weight:800;margin-bottom:3.6cqw}
+.t-banner .g{display:grid;grid-template-columns:1fr 1fr;gap:2.8cqw}
+.pc{background:#f0ccc4;border-radius:2.6cqw;padding:2.6cqw;text-align:center}
+.pc svg{width:15cqw;height:15cqw;margin:0 auto 1.6cqw;color:#7d9d80}
+.pc em{display:block;font-style:normal;font-size:3cqw;font-weight:800;color:#fff;border-radius:1.2cqw;padding:.8cqw 0}
+.pc.s em{background:#86a688}.pc.r em{background:#e49f94}
+.t-banner .band{position:absolute;left:0;right:0;bottom:0;height:9cqw;background:#86a688;color:#fff;display:grid;place-items:center;font-size:3cqw;font-weight:600}
+/* steps */
+.t-steps{background:#f6e3da;padding:8cqw 7cqw}
+.t-steps h2{font-size:9.4cqw;font-weight:800;color:#e49f94;margin-bottom:5cqw}
+.st{display:flex;align-items:center;gap:3.4cqw;padding:2.4cqw 0;border-bottom:.4cqw dotted #cdb2a8}
+.st:last-child{border:0}
+.st .bd{flex:none;width:14cqw;height:14cqw;background:#86a688;color:#fbf1e6;border:.8cqw solid #6f8f73}
+.st .bd svg{width:7.4cqw;height:7.4cqw}
+.st b{font-size:5cqw;color:#4b6350;flex:none}
+.st span{font-size:4.6cqw;font-weight:800;line-height:1.15}
+/* cards */
+.t-cards{background:#f7ecdf;padding:8cqw 5cqw}
+.t-cards h2{font-size:8.6cqw;font-weight:800;color:#4b6350;margin-bottom:5cqw}
+.t-cards .g{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.cd{border-radius:3cqw;padding:3.4cqw;color:#fff;min-height:42cqw;display:flex;flex-direction:column;justify-content:space-between}
+.cd.s{background:#86a688}.cd.r{background:#e49f94}
+.cd b{font-size:4.6cqw}
+.cd svg{width:13cqw;height:13cqw;color:#fff7ef;opacity:.95;margin:0 auto}
+.cd span{font-size:4.6cqw;font-weight:800;line-height:1.1;text-align:center}
+/* photo */
+.t-photo{background:radial-gradient(circle at 28% 72%,#e8c3b9 0,transparent 45%),radial-gradient(circle at 78% 32%,#c9d6c3 0,transparent 50%),#f1dfd5}
+.t-photo h2{position:absolute;left:5cqw;right:5cqw;top:5cqw;background:rgba(251,243,232,.94);border-radius:2cqw;padding:3cqw 4cqw;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:10.4cqw;text-align:left;color:#3f4a42}
+.t-photo .ph{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);text-align:center;font-size:3.6cqw;color:#8a7f78;width:70%}
+
+main{display:block;max-width:980px;margin:0 auto;padding:14px 12px 96px}
+.a-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.a-bar select{width:auto;flex:1;min-width:130px}
+button{font:inherit;font-weight:800;font-size:14px;border:0;border-radius:10px;padding:10px 14px;background:#86a688;color:#fff;cursor:pointer}
+button.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.a-sum{color:var(--mut);font-size:14px;margin:4px 0 8px}
+.a-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.a-grid{grid-template-columns:repeat(4,1fr)}}
+.a-cell .pin{max-width:none}
+.a-cap{font-size:12.5px;line-height:1.3;margin:6px 0 2px;font-weight:700}
+.a-meta{font-size:11.5px;color:var(--mut)}
+.a-act{display:flex;gap:6px;margin-top:6px}
+.a-act button{flex:1;padding:7px 0;font-size:15px}
+.a-act .no{background:#e49f94}
+.a-cell.approved .pin{outline:3px solid #86a688}.a-cell.rejected{opacity:.4}
+.a-h{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;margin:22px 0 8px}
+.rp{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:13px}
+.rp span{flex:1}.rp.approved{border-color:#86a688}.rp.rejected{opacity:.4}
+.rp button{padding:6px 10px}.rp .no{background:#e49f94}
+.a-save{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:center}
+#msg{font-size:13px;color:var(--mut)}
+.a-form{max-width:420px;margin:30px auto}
+.pin{isolation:isolate}.art,.veil{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.art{object-fit:cover}.veil{background:rgba(247,236,223,.8)}.t-photo .veil{display:none}.t-photo .ph{z-index:-2}
+body{margin:0;background:#fff;padding:0}:root{padding:0}.pin{max-width:none!important;width:1000px;height:1500px;aspect-ratio:auto;border-radius:0!important;box-shadow:none!important}</style></head><body><div id="root"></div>
+<script>const P={
+heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+drop:'<path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/>',
+bottle:'<path d="M10 3h4v3l1.5 2v11a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V8L10 6z"/><path d="M8.5 13h7"/>',
+shirt:'<path d="M8 3l4 2 4-2 5 4-3 3-2-1v11H8V9l-2 1-3-3z"/>',
+cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+leaf:'<path d="M5 19C5 10 11 5 20 5c0 9-5 15-14 15M5 19l8-8"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+cup:'<path d="M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 9h2a2 2 0 0 1 0 4h-2"/>',
+bag:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
+plug:'<path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5"/>',
+pill:'<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9 9l6 6"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+home:'<path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/>',
+bed:'<path d="M3 18V7M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6"/>',
+book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16"/>',
+search:'<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>',
+baby:'<circle cx="12" cy="12" r="9"/><path d="M8 14a5 5 0 0 0 8 0M9 9.5h.01M15 9.5h.01"/>'
+};
+const K=[[/cloth|shirt|outfit|pyjama|gown|dress|wear|hat|sock|blanket|swaddle|wrap/,'shirt'],[/bottle|water|pump|formula|flange|suction|milk|feed|latch/,'bottle'],[/wash|clean|hydrat|drink|cream|bath|wipe|toilet/,'drop'],[/night|sleep|bed|rest|nap|bedtime/,'moon'],[/day|bright|active|morning|energy|walk/,'sun'],[/scan|check|book|visit|appoint|plan|calendar|week|date|schedule/,'cal'],[/vitamin|pill|iron|folic|medic/,'pill'],[/charger|phone|plug|power/,'plug'],[/bag|pack|snack|hospital|kit|car seat/,'bag'],[/home|house|nursery|room|crib/,'home'],[/read|learn|guide|journal|note/,'book'],[/eat|meal|tea|ginger|food|cup|warm/,'cup'],[/time|minute|hour|wait|routine|slow/,'clock'],[/baby|newborn|cuddle|hold|skin/,'baby'],[/love|support|care|partner|mum|mom|circle/,'heart'],[/avoid|alcohol|smok|look|track|symptom/,'search']];
+const F=['leaf','star','heart','drop','sun','moon'];
+const ic=(t,n)=>{let k=F[n%F.length];for(const[r,v]of K)if(r.test(t.toLowerCase())){k=v;break}return `<svg class="ic" viewBox="0 0 24 24">${P[k]}</svg>`};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const spr='<div class="spr"><i></i><svg class="ic" width="20" height="20" viewBox="0 0 24 24">'+P.leaf+'</svg><i></i></div>';
+const lv='<svg class="lf a ic" viewBox="0 0 24 24">'+P.leaf+'</svg><svg class="lf b ic" viewBox="0 0 24 24">'+P.leaf+'</svg>';
+
+function pinHTML(p){
+const k=p.template,t=esc(p.title||""),L=p.items||[];let h="",f='<div class="foot">Bump to Baby HQ</div>';
+if(k==="icons")h=lv+`<h2>${t}</h2>${spr}<div class="box">${L.slice(0,6).map((x,n)=>`<div class="row"><span class="cb"></span>${ic(x,n)}${esc(x)}</div>`).join("")}</div>`;
+if(k==="tiles")h=`<h2>${t}</h2><div class="g">${L.slice(0,9).map((x,n)=>`<div class="tile"><span class="bd">${n+1}</span>${ic(x,n)}<span>${esc(x)}</span></div>`).join("")}</div>`;
+if(k==="banner"){h=`<h2>${t}</h2><div class="g">${L.slice(0,6).map((x,n)=>`<div class="pc ${(n+Math.floor(n/2))%2?"r":"s"}">${ic(x,n)}<em>${esc(x)}</em></div>`).join("")}</div>`;f='<div class="band">Bump to Baby HQ</div>'}
+if(k==="steps")h=`<h2>${t}</h2>${spr}<div style="margin-top:3cqw">${L.slice(0,5).map((x,n)=>`<div class="st"><span class="bd">${ic(x,n)}</span><b>${n+1}</b><span>${esc(x)}</span></div>`).join("")}</div>`;
+if(k==="cards")h=`<h2>${t}</h2><div class="g">${L.slice(0,4).map((x,n)=>`<div class="cd ${(n+Math.floor(n/2))%2?"r":"s"}"><b>${n+1}</b>${ic(x,n)}<span>${esc(x)}</span></div>`).join("")}</div>`;
+if(k==="photo")h=`<h2>${t}</h2><div class="ph">AI photo goes here</div>`;
+const art=p.imageSrc?`<img class="art" alt="" src="${p.imageSrc}"><div class="veil"></div>`:"";
+return `<div class="pin t-${k}">${art}${h}${f}</div>`}
+
+window.drawPin=p=>{document.getElementById("root").innerHTML=pinHTML(p)};</script></body></html>
